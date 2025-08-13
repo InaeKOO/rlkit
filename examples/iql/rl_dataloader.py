@@ -1,225 +1,239 @@
+import argparse
+import os
+import random
 import numpy as np
-import gym
-from gym import spaces
+from collections import Counter
+from torch.utils.data import Dataset, DataLoader
 import torch
-from torch.distributions import Categorical
+from rlkit.examples.iql.utils import construct_action_list, sequence_to_unitary, transpile_action_sequence
 
-from rlkit.data_management.env_replay_buffer import EnvReplayBuffer
-# We will now use the standard Mlp and create our own SoftmaxPolicy
-from rlkit.torch.networks import Mlp
-from rlkit.torch.policies.base import TorchStochasticPolicy
-from rlkit.torch.sac.iql_trainer import IQLTrainer
-from rlkit.torch.torch_rl_algorithm import TorchBatchRLAlgorithm
-from rlkit.torch.core import torch_ify, elem_or_tuple_to_numpy
 
-# ==============================================================================
-# 1) Define the missing SoftmaxPolicy
-#
-# This class is necessary because rlkit is primarily focused on continuous
-# control and lacks a standard policy for discrete action spaces.
-# ==============================================================================
-class SoftmaxPolicy(Mlp, TorchStochasticPolicy):
+def generate_transition_dataset(
+    file_path: str,
+    num_samples: int,
+    max_len: int,
+    n_qubits: int
+):
     """
-    A policy for discrete action spaces. It outputs a probability distribution
-    over actions using a softmax function.
+    Generate transition-level dataset for offline RL to learn the inverse sequence.
+    Each transition is a tuple (obs, action, reward, next_obs, terminal).
+    - obs: Unitary matrix after applying a gate.
+    - action: The inverse of the gate that was applied.
+    - reward: -(number of gates from identity to obs).
+    - next_obs: Unitary matrix before applying the gate.
+    - terminal: 1 if next_obs is the identity matrix.
+
+    The goal is to learn an action policy that takes an observation (a complex unitary)
+    and returns it to the identity matrix in the shortest path.
+
+    Saves data to a compressed NPZ file with keys:
+      - 'observations': float32 array [T, 2*d*d] (flattened complex unitary as real/imag pairs)
+      - 'actions':      int32   array [T]
+      - 'rewards':      float32 array [T]
+      - 'next_observations': float32 array [T, 2*d*d]
+      - 'terminals':    uint8   array [T] (0 or 1)
+    where T = total number of transitions across all sequences.
     """
-    def __init__(
-            self,
-            hidden_sizes,
-            obs_dim,
-            action_dim,
-            init_w=1e-3,
-            **kwargs
-    ):
-        # The MLP's output size is the number of discrete actions (logits)
-        super().__init__(
-            hidden_sizes,
-            input_size=obs_dim,
-            output_size=action_dim,
-            init_w=init_w,
-            **kwargs
-        )
+    actions = construct_action_list(n_qubits)
+    action2idx = {act: i for i, act in enumerate(actions)}
+    d = 2 ** n_qubits
 
-    def forward(self, obs, return_log_prob=False):
-        """
-        The forward pass returns the distribution object.
-        """
-        logits = super().forward(obs)
-        # A Categorical distribution is the standard PyTorch object for
-        # representing a distribution over discrete actions.
-        dist = Categorical(logits=logits)
-        return dist
+    obs_list = []
+    act_list = []
+    rew_list = []
+    next_obs_list = []
+    term_list = []
 
-    def get_action(self, obs_np, deterministic=False):
-        """
-        Get an action from a numpy observation.
-        """
-        dist = self._get_dist_from_np(obs_np)
-        if deterministic:
-            # For deterministic, take the action with the highest probability
-            action = dist.probs.argmax(dim=-1, keepdim=False)
-        else:
-            # Otherwise, sample from the distribution
-            action = dist.sample()
-        return action.cpu().numpy(), {} # Return empty dict for API compatibility
+    samples_generated = 0
+    attempts = 0
+    max_attempts = num_samples * 10
 
-# ==============================================================================
-# 2) Define a Custom Trainer for Discrete IQL
-# (This remains the same as the previous correct answer)
-# ==============================================================================
-class DiscreteIQLTrainer(IQLTrainer):
-    def train_from_torch(self, batch):
-        rewards = batch['rewards']
-        terminals = batch['terminals']
-        obs = batch['observations']
-        actions = batch['actions']
-        next_obs = batch['next_observations']
+    while samples_generated < num_samples and attempts < max_attempts:
+        attempts += 1
+        # sample random sequence length and sequence
+        L = random.randint(1, max_len)
+        seq = [random.choice(actions) for _ in range(L)]
+        try:
+            transpiled = transpile_action_sequence(
+                [action2idx[a] for a in seq], actions, n_qubits
+            )
+            Lp = len(transpiled)
+            if Lp == 0 or Lp > max_len:
+                continue
+        except Exception:
+            continue
 
-        # The Q-networks take obs and output Q-values for ALL actions.
-        q1_all = self.qf1(obs)
-        q2_all = self.qf2(obs)
+        # Build state sequence by applying gates starting from identity
+        current_state = np.eye(d, dtype=np.complex64)
+        gate_count = 0  # Initialize gate count for the sequence
 
-        # .gather() the specific Q-value for the action that was taken.
-        q1_pred = torch.gather(q1_all, 1, actions.long()).squeeze(-1)
-        q2_pred = torch.gather(q2_all, 1, actions.long()).squeeze(-1)
+        for forward_action_idx in transpiled:
+            gate_count += 1  # Increment for each gate used
 
-        # Use the frozen target networks for stability
-        target_q1_all = self.target_qf1(obs)
-        target_q2_all = self.target_qf2(obs)
-        target_q1_pred = torch.gather(target_q1_all, 1, actions.long()).squeeze(-1)
-        target_q2_pred = torch.gather(target_q2_all, 1, actions.long()).squeeze(-1)
+            # State before applying the gate is the target for the agent (next_obs)
+            state_before_gate = current_state.copy()
 
-        vf_pred = self.vf(obs).squeeze(-1)
-        q_target = torch.min(target_q1_pred, target_q2_pred).detach()
-        vf_err = (vf_pred - q_target).unsqueeze(-1)
-        vf_sign = (vf_err > 0).float()
-        vf_weight = (1 - vf_sign) * self.quantile + vf_sign * (1 - self.quantile)
-        vf_loss = (vf_weight * (vf_err ** 2)).mean()
+            # Apply the forward gate to get the new state (obs)
+            try:
+                gate_unitary = sequence_to_unitary([forward_action_idx], actions, n_qubits)
+            except Exception:
+                current_state = None
+                break
 
-        qf1_loss = self.qf_criterion(q1_pred, vf_pred.detach())
-        qf2_loss = self.qf_criterion(q2_pred, vf_pred.detach())
+            state_after_gate = np.matmul(gate_unitary, state_before_gate)
+            current_state = state_after_gate
 
-        # Update networks
-        self.vf_optimizer.zero_grad()
-        vf_loss.backward()
-        self.vf_optimizer.step()
+            # The agent observes the state *after* the gate
+            obs = state_after_gate
 
-        self.qf1_optimizer.zero_grad()
-        qf1_loss.backward()
-        self.qf1_optimizer.step()
+            # The agent's goal is to return to the state *before* the gate
+            next_obs = state_before_gate
 
-        self.qf2_optimizer.zero_grad()
-        qf2_loss.backward()
-        self.qf2_optimizer.step()
+            # The reward is the negative of the total gates used to reach this state
+            reward = -float(gate_count)
 
-        # Policy is not trained in offline IQL
-        self._update_target_network()
+            # A transition is "terminal" if its target state (next_obs) is the identity matrix
+            is_terminal = np.allclose(next_obs, np.eye(d))
 
-        # Log statistics
-        if self.eval_statistics is None: self.eval_statistics = {}
-        self.eval_statistics['QF1 Loss'] = np.mean(torch_ify(qf1_loss))
-        self.eval_statistics['QF2 Loss'] = np.mean(torch_ify(qf2_loss))
-        self.eval_statistics['VF Loss'] = np.mean(torch_ify(vf_loss))
-        self.eval_statistics['Q1 Pred'] = np.mean(torch_ify(q1_pred))
-        self.eval_statistics['VF Pred'] = np.mean(torch_ify(vf_pred))
+            # Record the transition
+            obs_list.append(obs.astype(np.complex64))
+            act_list.append(forward_action_idx)
+            rew_list.append(reward)
+            next_obs_list.append(next_obs.astype(np.complex64))
+            term_list.append(1 if is_terminal else 0)
 
-# ==============================================================================
-# 3) Define Env (with correct Discrete action space)
-# ==============================================================================
-class UnitaryEnv(gym.Env):
-    def __init__(self, obs_dim, action_dim):
-        self.observation_space = spaces.Box(low=-np.inf, high=np.inf, shape=(obs_dim,), dtype=np.float32)
-        self.action_space = spaces.Discrete(action_dim)
-    def reset(self, *, seed=None, options=None): return np.zeros(self.observation_space.shape, dtype=np.float32), {}
-    def step(self, action): return np.zeros(self.observation_space.shape, dtype=np.float32), 0.0, True, False, {}
+        if current_state is not None:
+            samples_generated += 1
+            if samples_generated % 10000 == 0:
+                print(
+                    f"Generated {samples_generated}/{num_samples} sequences, "
+                    f"transitions so far: {len(obs_list)}"
+                )
 
-# ==============================================================================
-# 4) Load Data and setup Replay Buffer
-# ==============================================================================
-DATA_FILE = 'rl_data.npz'
-data = np.load(DATA_FILE)
-observations = data['observations']
-actions = data['actions']
-rewards = data['rewards']
-next_observations = data['next_observations']
-terminals = data['terminals']
+    # Convert lists to arrays, handling complex numbers
+    # Stack real and imaginary parts to create a float array, preserving all information
+    obs_complex = np.stack(obs_list)
+    observations = np.stack([obs_complex.real, obs_complex.imag], axis=-1).reshape(len(obs_complex), -1).astype(np.float32)
 
-obs_dim = observations.shape[1]
-action_dim = int(np.max(actions)) + 1
-print(f"Observation dim: {obs_dim}, Action dim: {action_dim}")
+    next_obs_complex = np.stack(next_obs_list)
+    next_observations = np.stack([next_obs_complex.real, next_obs_complex.imag], axis=-1).reshape(len(next_obs_complex), -1).astype(np.float32)
 
-env = UnitaryEnv(obs_dim, action_dim)
-replay_buffer = EnvReplayBuffer(max_replay_buffer_size=len(observations), env=env)
-replay_buffer.add_paths(
-    [dict(
+    actions_arr = np.array(act_list, dtype=np.int32)
+    rewards = np.array(rew_list, dtype=np.float32)
+    terminals = np.array(term_list, dtype=np.uint8)
+
+    # save
+    np.savez_compressed(
+        file_path,
         observations=observations,
-        actions=actions.reshape(-1, 1),
-        rewards=rewards.reshape(-1, 1),
+        actions=actions_arr,
+        rewards=rewards,
         next_observations=next_observations,
-        terminals=terminals.reshape(-1, 1),
-    )]
-)
-print(f"Loaded {replay_buffer.num_steps_in_buffer()} transitions.")
+        terminals=terminals
+    )
+    print(f"Transition dataset saved to {file_path}")
+    print(f"Data shape for observations: {observations.shape}")
 
-# ==============================================================================
-# 5) Setup Correct Networks for Discrete Actions
-# ==============================================================================
-hidden_sizes = [256, 256, 256]
 
-# Q-functions and Value function are MLPs that take obs_dim as input.
-# Q-functions output a value for EACH action.
-qf1 = Mlp(input_size=obs_dim, output_size=action_dim, hidden_sizes=hidden_sizes)
-qf2 = Mlp(input_size=obs_dim, output_size=action_dim, hidden_sizes=hidden_sizes)
-vf = Mlp(input_size=obs_dim, output_size=1, hidden_sizes=hidden_sizes)
+class TransitionDataset(Dataset):
+    """
+    PyTorch Dataset for loading transition-level data.
+    Each item is a dict with:
+      - 'observations': FloatTensor [2*d*d]
+      - 'actions':      LongTensor
+      - 'rewards':      FloatTensor
+      - 'next_observations': FloatTensor [2*d*d]
+      - 'terminals':    ByteTensor
+    """
+    def __init__(self, data_path: str):
+        data = np.load(data_path)
+        self.obs = data['observations']
+        self.actions = data['actions']
+        self.rewards = data['rewards']
+        self.next_obs = data['next_observations']
+        self.terminals = data['terminals']
 
-# Target networks must have the same architecture
-target_qf1 = Mlp(input_size=obs_dim, output_size=action_dim, hidden_sizes=hidden_sizes)
-target_qf2 = Mlp(input_size=obs_dim, output_size=action_dim, hidden_sizes=hidden_sizes)
-target_qf1.load_state_dict(qf1.state_dict())
-target_qf2.load_state_dict(qf2.state_dict())
+    def __len__(self):
+        return len(self.actions)
 
-# Use the SoftmaxPolicy we defined above.
-policy = SoftmaxPolicy(obs_dim=obs_dim, action_dim=action_dim, hidden_sizes=hidden_sizes)
+    def __getitem__(self, idx: int):
+        return {
+            'observations': torch.from_numpy(self.obs[idx]),
+            'actions': torch.tensor(
+               self.actions[idx], dtype=torch.long
+            ),
+            'rewards': torch.tensor(
+               self.rewards[idx], dtype=torch.float32
+            ),
+            'next_observations': torch.from_numpy(
+               self.next_obs[idx]
+            ),
+            'terminals': torch.tensor(
+               self.terminals[idx], dtype=torch.uint8
+            ),
+        }
 
-# ==============================================================================
-# 6) Use the Custom Discrete Trainer
-# ==============================================================================
-trainer = DiscreteIQLTrainer(
-    env=env,
-    policy=policy,
-    qf1=qf1, qf2=qf2,
-    target_qf1=target_qf1, target_qf2=target_qf2,
-    vf=vf,
-    discount=0.99,
-    beta=3.0,
-    quantile=0.7,
-    clip_score=100.0,
-    soft_target_tau=5e-3,
-    policy_lr=3e-4,
-    qf_lr=3e-4,
-    vf_lr=3e-4,
-)
 
-# ==============================================================================
-# 7) RL Algorithm
-# ==============================================================================
-algo = TorchBatchRLAlgorithm(
-    trainer=trainer,
-    exploration_env=None,
-    evaluation_env=None,
-    replay_buffer=replay_buffer,
-    batch_size=256,
-    max_path_length=1,
-    num_epochs=1000,
-    num_trains_per_train_loop=1000,
-    num_eval_steps_per_epoch=0,
-    min_num_steps_before_training=0,
-)
+def get_dataloader(
+    data_path: str,
+    batch_size: int,
+    shuffle: bool = True,
+    num_workers: int = 4
+):
+    """
+    Create DataLoader for transition data.
+    """
+    dataset = TransitionDataset(data_path)
+    return DataLoader(
+        dataset,
+        batch_size=batch_size,
+        shuffle=shuffle,
+        num_workers=num_workers
+    )
 
-# ==============================================================================
-# 8) Training
-# ==============================================================================
-device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-algo.to(device)
-print(f"Training on device: {algo.device}")
-algo.train()
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(
+        description="Generate or load transition dataset."
+    )
+    parser.add_argument(
+        '--data_path', type=str, required=True,
+        help='Path to the .npz transition dataset file'
+    )
+    parser.add_argument(
+        '--num_samples', type=int, default=100000,
+        help='Number of sequences to generate'
+    )
+    parser.add_argument(
+        '--max_len', type=int, default=12,
+        help='Maximum gate sequence length'
+    )
+    parser.add_argument(
+        '--n_qubits', type=int, default=3,
+        help='Number of qubits'
+    )
+    args = parser.parse_args()
+
+    # Create directory for data if it doesn't exist
+    data_dir = os.path.dirname(args.data_path)
+    if data_dir and not os.path.exists(data_dir):
+        os.makedirs(data_dir)
+        print(f"Created directory: {data_dir}")
+
+    if not os.path.exists(args.data_path):
+        print(f"Generating transition dataset at {args.data_path}")
+        generate_transition_dataset(
+            args.data_path,
+            args.num_samples,
+            args.max_len,
+            args.n_qubits
+        )
+    else:
+        print(f"Loading existing transition dataset at {args.data_path}")
+        data = np.load(args.data_path)
+        counts = Counter(data['terminals'])
+        print(f"Total transitions: {len(data['actions'])}")
+        print(f"Episode boundary counts (terminals): {dict(counts)}")
+        print(f"Observation shape: {data['observations'].shape}")
+        if 'rewards' in data:
+            print(f"Sample rewards: {data['rewards'][:5]}...")

@@ -1,0 +1,1500 @@
+2025-08-11 00:48:49.158325 KST | [08-11-iql-antmaze-umaze-v0_2025_08_11_00_47_37_0000--s-14825] Epoch -1000 finished
+------------------------------  ----------------
+epoch                            -1000
+replay_buffer/size              998572
+trainer/num train calls           1000
+trainer/QF1 Loss                     0.990128
+trainer/QF2 Loss                     0.993667
+trainer/Policy Loss               1065.43
+trainer/Q1 Predictions Mean         -0.000922299
+trainer/Q1 Predictions Std           0.0015682
+trainer/Q1 Predictions Max           0.00372906
+trainer/Q1 Predictions Min          -0.0061663
+trainer/Q2 Predictions Mean          0.000852393
+trainer/Q2 Predictions Std           0.00247927
+trainer/Q2 Predictions Max           0.00660448
+trainer/Q2 Predictions Min          -0.00638548
+trainer/Q Targets Mean              -0.988142
+trainer/Q Targets Std                0.124506
+trainer/Q Targets Max                0
+trainer/Q Targets Min               -1.00838
+trainer/rewards Mean                -0.984375
+trainer/rewards Std                  0.12402
+trainer/rewards Max                  0
+trainer/rewards Min                 -1
+trainer/terminals Mean               0.015625
+trainer/terminals Std                0.12402
+trainer/terminals Max                1
+trainer/terminals Min                0
+trainer/replay_buffer_len       998572
+trainer/policy/mean Mean            -2.06795e-05
+trainer/policy/mean Std              0.000677296
+trainer/policy/mean Max              0.0030947
+trainer/policy/mean Min             -0.00244534
+trainer/policy/std Mean              0.0497871
+trainer/policy/std Std               3.72529e-09
+trainer/policy/std Max               0.0497871
+trainer/policy/std Min               0.0497871
+trainer/Advantage Weights Mean       1.01261
+trainer/Advantage Weights Std        0.0212599
+trainer/Advantage Weights Max        1.06824
+trainer/Advantage Weights Min        0.93632
+trainer/Advantage Score Mean         0.00123058
+trainer/Advantage Score Std          0.00210686
+trainer/Advantage Score Max          0.00660155
+trainer/Advantage Score Min         -0.00657976
+trainer/V1 Predictions Mean         -0.0040227
+trainer/V1 Predictions Std           0.00180607
+trainer/V1 Predictions Max           0.00147012
+trainer/V1 Predictions Min          -0.00982171
+trainer/VF Loss                      4.57805e-06
+expl/num steps total              1000
+expl/num paths total                 1
+expl/path length Mean             1000
+expl/path length Std                 0
+expl/path length Max              1000
+expl/path length Min              1000
+expl/Rewards Mean                    0
+expl/Rewards Std                     0
+expl/Rewards Max                     0
+expl/Rewards Min                     0
+expl/Returns Mean                    0
+expl/Returns Std                     0
+expl/Returns Max                     0
+expl/Returns Min                     0
+expl/Actions Mean                   -0.000577642
+expl/Actions Std                     0.050141
+expl/Actions Max                     0.192932
+expl/Actions Min                    -0.199712
+expl/Num Paths                       1
+expl/Average Returns                 0
+eval/num steps total              1000
+eval/num paths total                 1
+eval/path length Mean             1000
+eval/path length Std                 0
+eval/path length Max              1000
+eval/path length Min              1000
+eval/Rewards Mean                    0
+eval/Rewards Std                     0
+eval/Rewards Max                     0
+eval/Rewards Min                     0
+eval/Returns Mean                    0
+eval/Returns Std                     0
+eval/Returns Max                     0
+eval/Returns Min                     0
+eval/Actions Mean                    2.3408e-05
+eval/Actions Std                     0.000117293
+eval/Actions Max                     0.00100642
+eval/Actions Min                    -0.00106699
+eval/Num Paths                       1
+eval/Average Returns                 0
+time/data storing (s)                3.17898e-06
+time/evaluation sampling (s)         1.12939
+time/exploration sampling (s)        2.03859
+time/logging (s)                     0.00510057
+time/saving (s)                      0.0190539
+time/training (s)                   29.7446
+time/epoch (s)                      32.9367
+time/total (s)                      71.8631
+Epoch                            -1000
+------------------------------  ----------------
+2025-08-11 00:49:18.966261 KST | [08-11-iql-antmaze-umaze-v0_2025_08_11_00_47_37_0000--s-14825] Epoch -999 finished
+------------------------------  ----------------
+epoch                             -999
+replay_buffer/size              998572
+trainer/num train calls           2000
+trainer/QF1 Loss                     0.807651
+trainer/QF2 Loss                     0.810042
+trainer/Policy Loss                270.192
+trainer/Q1 Predictions Mean         -7.96626
+trainer/Q1 Predictions Std           0.712692
+trainer/Q1 Predictions Max          -5.78536
+trainer/Q1 Predictions Min          -9.61257
+trainer/Q2 Predictions Mean         -7.98519
+trainer/Q2 Predictions Std           0.713827
+trainer/Q2 Predictions Max          -5.92322
+trainer/Q2 Predictions Min          -9.60017
+trainer/Q Targets Mean              -8.00402
+trainer/Q Targets Std                1.16279
+trainer/Q Targets Max                0
+trainer/Q Targets Min               -9.68094
+trainer/rewards Mean                -0.984375
+trainer/rewards Std                  0.12402
+trainer/rewards Max                  0
+trainer/rewards Min                 -1
+trainer/terminals Mean               0.015625
+trainer/terminals Std                0.12402
+trainer/terminals Max                1
+trainer/terminals Min                0
+trainer/replay_buffer_len       998572
+trainer/policy/mean Mean            -0.0159158
+trainer/policy/mean Std              0.554237
+trainer/policy/mean Max              0.97286
+trainer/policy/mean Min             -0.9746
+trainer/policy/std Mean              0.0662594
+trainer/policy/std Std               0.00108934
+trainer/policy/std Max               0.0677037
+trainer/policy/std Min               0.0645531
+trainer/Advantage Weights Mean       0.985738
+trainer/Advantage Weights Std        2.43068
+trainer/Advantage Weights Max       35.5052
+trainer/Advantage Weights Min        0.00124412
+trainer/Advantage Score Mean        -0.0773823
+trainer/Advantage Score Std          0.135207
+trainer/Advantage Score Max          0.356968
+trainer/Advantage Score Min         -0.668933
+trainer/V1 Predictions Mean         -7.17154
+trainer/V1 Predictions Std           0.599448
+trainer/V1 Predictions Max          -4.84403
+trainer/V1 Predictions Min          -8.50105
+trainer/VF Loss                      0.00397247
+expl/num steps total              2000
+expl/num paths total                 2
+expl/path length Mean             1000
+expl/path length Std                 0
+expl/path length Max              1000
+expl/path length Min              1000
+expl/Rewards Mean                    0
+expl/Rewards Std                     0
+expl/Rewards Max                     0
+expl/Rewards Min                     0
+expl/Returns Mean                    0
+expl/Returns Std                     0
+expl/Returns Max                     0
+expl/Returns Min                     0
+expl/Actions Mean                   -0.055947
+expl/Actions Std                     0.265449
+expl/Actions Max                     0.956755
+expl/Actions Min                    -0.822681
+expl/Num Paths                       1
+expl/Average Returns                 0
+eval/num steps total              2000
+eval/num paths total                 2
+eval/path length Mean             1000
+eval/path length Std                 0
+eval/path length Max              1000
+eval/path length Min              1000
+eval/Rewards Mean                    0
+eval/Rewards Std                     0
+eval/Rewards Max                     0
+eval/Rewards Min                     0
+eval/Returns Mean                    0
+eval/Returns Std                     0
+eval/Returns Max                     0
+eval/Returns Min                     0
+eval/Actions Mean                   -0.0296321
+eval/Actions Std                     0.231042
+eval/Actions Max                     0.786258
+eval/Actions Min                    -0.757457
+eval/Num Paths                       1
+eval/Average Returns                 0
+time/data storing (s)                3.13498e-06
+time/evaluation sampling (s)         1.15355
+time/exploration sampling (s)        0.87491
+time/logging (s)                     0.00529893
+time/saving (s)                      0.114244
+time/training (s)                   27.6462
+time/epoch (s)                      29.7942
+time/total (s)                     101.671
+Epoch                             -999
+------------------------------  ----------------
+2025-08-11 00:49:46.448968 KST | [08-11-iql-antmaze-umaze-v0_2025_08_11_00_47_37_0000--s-14825] Epoch -998 finished
+------------------------------  ----------------
+epoch                             -998
+replay_buffer/size              998572
+trainer/num train calls           3000
+trainer/QF1 Loss                     0.785761
+trainer/QF2 Loss                     0.778269
+trainer/Policy Loss                 54.7759
+trainer/Q1 Predictions Mean        -14.3206
+trainer/Q1 Predictions Std           2.34876
+trainer/Q1 Predictions Max          -5.27128
+trainer/Q1 Predictions Min         -17.9757
+trainer/Q2 Predictions Mean        -14.3184
+trainer/Q2 Predictions Std           2.33762
+trainer/Q2 Predictions Max          -5.23063
+trainer/Q2 Predictions Min         -18.0271
+trainer/Q Targets Mean             -14.1881
+trainer/Q Targets Std                2.64061
+trainer/Q Targets Max                0
+trainer/Q Targets Min              -18.1599
+trainer/rewards Mean                -0.988281
+trainer/rewards Std                  0.107617
+trainer/rewards Max                  0
+trainer/rewards Min                 -1
+trainer/terminals Mean               0.0117188
+trainer/terminals Std                0.107617
+trainer/terminals Max                1
+trainer/terminals Min                0
+trainer/replay_buffer_len       998572
+trainer/policy/mean Mean            -0.0318848
+trainer/policy/mean Std              0.587227
+trainer/policy/mean Max              0.975475
+trainer/policy/mean Min             -0.982324
+trainer/policy/std Mean              0.0906094
+trainer/policy/std Std               0.00306054
+trainer/policy/std Max               0.0940626
+trainer/policy/std Min               0.0855114
+trainer/Advantage Weights Mean       0.731303
+trainer/Advantage Weights Std        6.37044
+trainer/Advantage Weights Max      100
+trainer/Advantage Weights Min        5.43252e-06
+trainer/Advantage Score Mean        -0.367487
+trainer/Advantage Score Std          0.285032
+trainer/Advantage Score Max          0.650875
+trainer/Advantage Score Min         -1.21231
+trainer/V1 Predictions Mean        -13.4445
+trainer/V1 Predictions Std           2.21911
+trainer/V1 Predictions Max          -4.43347
+trainer/V1 Predictions Min         -17.3083
+trainer/VF Loss                      0.0237616
+expl/num steps total              3000
+expl/num paths total                 3
+expl/path length Mean             1000
+expl/path length Std                 0
+expl/path length Max              1000
+expl/path length Min              1000
+expl/Rewards Mean                    0
+expl/Rewards Std                     0
+expl/Rewards Max                     0
+expl/Rewards Min                     0
+expl/Returns Mean                    0
+expl/Returns Std                     0
+expl/Returns Max                     0
+expl/Returns Min                     0
+expl/Actions Mean                   -0.0324613
+expl/Actions Std                     0.329823
+expl/Actions Max                     1.01557
+expl/Actions Min                    -0.94879
+expl/Num Paths                       1
+expl/Average Returns                 0
+eval/num steps total              3000
+eval/num paths total                 3
+eval/path length Mean             1000
+eval/path length Std                 0
+eval/path length Max              1000
+eval/path length Min              1000
+eval/Rewards Mean                    0
+eval/Rewards Std                     0
+eval/Rewards Max                     0
+eval/Rewards Min                     0
+eval/Returns Mean                    0
+eval/Returns Std                     0
+eval/Returns Max                     0
+eval/Returns Min                     0
+eval/Actions Mean                   -0.0353353
+eval/Actions Std                     0.365462
+eval/Actions Max                     0.874424
+eval/Actions Min                    -0.845797
+eval/Num Paths                       1
+eval/Average Returns                 0
+time/data storing (s)                3.308e-06
+time/evaluation sampling (s)         1.16844
+time/exploration sampling (s)        0.889723
+time/logging (s)                     0.00366713
+time/saving (s)                      0.0111345
+time/training (s)                   25.4034
+time/epoch (s)                      27.4764
+time/total (s)                     129.151
+Epoch                             -998
+------------------------------  ----------------
+2025-08-11 00:50:17.632738 KST | [08-11-iql-antmaze-umaze-v0_2025_08_11_00_47_37_0000--s-14825] Epoch -997 finished
+------------------------------  ----------------
+epoch                             -997
+replay_buffer/size              998572
+trainer/num train calls           4000
+trainer/QF1 Loss                     1.17889
+trainer/QF2 Loss                     1.14426
+trainer/Policy Loss                306.224
+trainer/Q1 Predictions Mean        -20.0934
+trainer/Q1 Predictions Std           4.50697
+trainer/Q1 Predictions Max          -1.08214
+trainer/Q1 Predictions Min         -26.0777
+trainer/Q2 Predictions Mean        -20.0634
+trainer/Q2 Predictions Std           4.53099
+trainer/Q2 Predictions Max          -0.899005
+trainer/Q2 Predictions Min         -26.0668
+trainer/Q Targets Mean             -20.2676
+trainer/Q Targets Std                4.72464
+trainer/Q Targets Max                0
+trainer/Q Targets Min              -26.1283
+trainer/rewards Mean                -0.984375
+trainer/rewards Std                  0.12402
+trainer/rewards Max                  0
+trainer/rewards Min                 -1
+trainer/terminals Mean               0.015625
+trainer/terminals Std                0.12402
+trainer/terminals Max                1
+trainer/terminals Min                0
+trainer/replay_buffer_len       998572
+trainer/policy/mean Mean            -0.0161873
+trainer/policy/mean Std              0.595388
+trainer/policy/mean Max              0.989461
+trainer/policy/mean Min             -0.982529
+trainer/policy/std Mean              0.123124
+trainer/policy/std Std               0.0045388
+trainer/policy/std Max               0.128688
+trainer/policy/std Min               0.114758
+trainer/Advantage Weights Mean       5.77898
+trainer/Advantage Weights Std       17.3449
+trainer/Advantage Weights Max      100
+trainer/Advantage Weights Min        2.58869e-10
+trainer/Advantage Score Mean        -0.1621
+trainer/Advantage Score Std          0.383507
+trainer/Advantage Score Max          0.75799
+trainer/Advantage Score Min         -2.20747
+trainer/V1 Predictions Mean        -19.5313
+trainer/V1 Predictions Std           4.40246
+trainer/V1 Predictions Max           0.0258765
+trainer/V1 Predictions Min         -25.4463
+trainer/VF Loss                      0.0345128
+expl/num steps total              4000
+expl/num paths total                 4
+expl/path length Mean             1000
+expl/path length Std                 0
+expl/path length Max              1000
+expl/path length Min              1000
+expl/Rewards Mean                    0
+expl/Rewards Std                     0
+expl/Rewards Max                     0
+expl/Rewards Min                     0
+expl/Returns Mean                    0
+expl/Returns Std                     0
+expl/Returns Max                     0
+expl/Returns Min                     0
+expl/Actions Mean                    0.00612157
+expl/Actions Std                     0.287607
+expl/Actions Max                     0.838522
+expl/Actions Min                    -0.819472
+expl/Num Paths                       1
+expl/Average Returns                 0
+eval/num steps total              4000
+eval/num paths total                 4
+eval/path length Mean             1000
+eval/path length Std                 0
+eval/path length Max              1000
+eval/path length Min              1000
+eval/Rewards Mean                    0
+eval/Rewards Std                     0
+eval/Rewards Max                     0
+eval/Rewards Min                     0
+eval/Returns Mean                    0
+eval/Returns Std                     0
+eval/Returns Max                     0
+eval/Returns Min                     0
+eval/Actions Mean                   -0.0101016
+eval/Actions Std                     0.231402
+eval/Actions Max                     0.757085
+eval/Actions Min                    -0.751042
+eval/Num Paths                       1
+eval/Average Returns                 0
+time/data storing (s)                2.947e-06
+time/evaluation sampling (s)         0.814098
+time/exploration sampling (s)        1.04559
+time/logging (s)                     0.0131277
+time/saving (s)                      0.00753753
+time/training (s)                   29.2999
+time/epoch (s)                      31.1803
+time/total (s)                     160.344
+Epoch                             -997
+------------------------------  ----------------
+2025-08-11 00:50:44.837006 KST | [08-11-iql-antmaze-umaze-v0_2025_08_11_00_47_37_0000--s-14825] Epoch -996 finished
+------------------------------  ----------------
+epoch                             -996
+replay_buffer/size              998572
+trainer/num train calls           5000
+trainer/QF1 Loss                     0.885326
+trainer/QF2 Loss                     0.872157
+trainer/Policy Loss                231.22
+trainer/Q1 Predictions Mean        -24.9659
+trainer/Q1 Predictions Std           5.47507
+trainer/Q1 Predictions Max          -3.01534
+trainer/Q1 Predictions Min         -32.8209
+trainer/Q2 Predictions Mean        -24.9652
+trainer/Q2 Predictions Std           5.4502
+trainer/Q2 Predictions Max          -3.39032
+trainer/Q2 Predictions Min         -32.6962
+trainer/Q Targets Mean             -25.1909
+trainer/Q Targets Std                5.46476
+trainer/Q Targets Max                0
+trainer/Q Targets Min              -32.8923
+trainer/rewards Mean                -0.996094
+trainer/rewards Std                  0.0623778
+trainer/rewards Max                  0
+trainer/rewards Min                 -1
+trainer/terminals Mean               0.00390625
+trainer/terminals Std                0.0623778
+trainer/terminals Max                1
+trainer/terminals Min                0
+trainer/replay_buffer_len       998572
+trainer/policy/mean Mean            -0.0237511
+trainer/policy/mean Std              0.593788
+trainer/policy/mean Max              0.972932
+trainer/policy/mean Min             -0.988267
+trainer/policy/std Mean              0.158258
+trainer/policy/std Std               0.00504097
+trainer/policy/std Max               0.164636
+trainer/policy/std Min               0.149337
+trainer/Advantage Weights Mean       7.59536
+trainer/Advantage Weights Std       21.7084
+trainer/Advantage Weights Max      100
+trainer/Advantage Weights Min        2.12812e-08
+trainer/Advantage Score Mean        -0.183801
+trainer/Advantage Score Std          0.450473
+trainer/Advantage Score Max          1.06834
+trainer/Advantage Score Min         -1.76654
+trainer/V1 Predictions Mean        -24.5248
+trainer/V1 Predictions Std           5.31072
+trainer/V1 Predictions Max          -2.82547
+trainer/V1 Predictions Min         -32.3505
+trainer/VF Loss                      0.0514034
+expl/num steps total              5000
+expl/num paths total                 5
+expl/path length Mean             1000
+expl/path length Std                 0
+expl/path length Max              1000
+expl/path length Min              1000
+expl/Rewards Mean                    0
+expl/Rewards Std                     0
+expl/Rewards Max                     0
+expl/Rewards Min                     0
+expl/Returns Mean                    0
+expl/Returns Std                     0
+expl/Returns Max                     0
+expl/Returns Min                     0
+expl/Actions Mean                    0.00163145
+expl/Actions Std                     0.29776
+expl/Actions Max                     0.991314
+expl/Actions Min                    -0.929198
+expl/Num Paths                       1
+expl/Average Returns                 0
+eval/num steps total              5000
+eval/num paths total                 5
+eval/path length Mean             1000
+eval/path length Std                 0
+eval/path length Max              1000
+eval/path length Min              1000
+eval/Rewards Mean                    0
+eval/Rewards Std                     0
+eval/Rewards Max                     0
+eval/Rewards Min                     0
+eval/Returns Mean                    0
+eval/Returns Std                     0
+eval/Returns Max                     0
+eval/Returns Min                     0
+eval/Actions Mean                    0.0224005
+eval/Actions Std                     0.19253
+eval/Actions Max                     0.857654
+eval/Actions Min                    -0.744796
+eval/Num Paths                       1
+eval/Average Returns                 0
+time/data storing (s)                3.27799e-06
+time/evaluation sampling (s)         1.15221
+time/exploration sampling (s)        0.960607
+time/logging (s)                     0.00542196
+time/saving (s)                      0.0148276
+time/training (s)                   25.0602
+time/epoch (s)                      27.1933
+time/total (s)                     187.54
+Epoch                             -996
+------------------------------  ----------------
+2025-08-11 00:51:19.969579 KST | [08-11-iql-antmaze-umaze-v0_2025_08_11_00_47_37_0000--s-14825] Epoch -995 finished
+------------------------------  ----------------
+epoch                             -995
+replay_buffer/size              998572
+trainer/num train calls           6000
+trainer/QF1 Loss                     2.40407
+trainer/QF2 Loss                     2.57278
+trainer/Policy Loss                 65.4436
+trainer/Q1 Predictions Mean        -27.2871
+trainer/Q1 Predictions Std           8.0966
+trainer/Q1 Predictions Max          -2.94226
+trainer/Q1 Predictions Min         -38.6053
+trainer/Q2 Predictions Mean        -27.2857
+trainer/Q2 Predictions Std           8.02337
+trainer/Q2 Predictions Max          -2.73822
+trainer/Q2 Predictions Min         -38.3898
+trainer/Q Targets Mean             -27.1986
+trainer/Q Targets Std                8.44672
+trainer/Q Targets Max                0
+trainer/Q Targets Min              -39.0168
+trainer/rewards Mean                -0.988281
+trainer/rewards Std                  0.107617
+trainer/rewards Max                  0
+trainer/rewards Min                 -1
+trainer/terminals Mean               0.0117188
+trainer/terminals Std                0.107617
+trainer/terminals Max                1
+trainer/terminals Min                0
+trainer/replay_buffer_len       998572
+trainer/policy/mean Mean            -0.0488534
+trainer/policy/mean Std              0.60035
+trainer/policy/mean Max              0.978916
+trainer/policy/mean Min             -0.993308
+trainer/policy/std Mean              0.194461
+trainer/policy/std Std               0.00611039
+trainer/policy/std Max               0.202332
+trainer/policy/std Min               0.184082
+trainer/Advantage Weights Mean       4.42921
+trainer/Advantage Weights Std       17.4081
+trainer/Advantage Weights Max      100
+trainer/Advantage Weights Min        2.02944e-13
+trainer/Advantage Score Mean        -0.402815
+trainer/Advantage Score Std          0.582844
+trainer/Advantage Score Max          1.47988
+trainer/Advantage Score Min         -2.92258
+trainer/V1 Predictions Mean        -26.6466
+trainer/V1 Predictions Std           8.23327
+trainer/V1 Predictions Max           0.123307
+trainer/V1 Predictions Min         -38.0606
+trainer/VF Loss                      0.0709971
+expl/num steps total              6000
+expl/num paths total                 6
+expl/path length Mean             1000
+expl/path length Std                 0
+expl/path length Max              1000
+expl/path length Min              1000
+expl/Rewards Mean                    0
+expl/Rewards Std                     0
+expl/Rewards Max                     0
+expl/Rewards Min                     0
+expl/Returns Mean                    0
+expl/Returns Std                     0
+expl/Returns Max                     0
+expl/Returns Min                     0
+expl/Actions Mean                    0.0245227
+expl/Actions Std                     0.406259
+expl/Actions Max                     1.40376
+expl/Actions Min                    -1.2812
+expl/Num Paths                       1
+expl/Average Returns                 0
+eval/num steps total              6000
+eval/num paths total                 6
+eval/path length Mean             1000
+eval/path length Std                 0
+eval/path length Max              1000
+eval/path length Min              1000
+eval/Rewards Mean                    0
+eval/Rewards Std                     0
+eval/Rewards Max                     0
+eval/Rewards Min                     0
+eval/Returns Mean                    0
+eval/Returns Std                     0
+eval/Returns Max                     0
+eval/Returns Min                     0
+eval/Actions Mean                   -0.0305543
+eval/Actions Std                     0.25761
+eval/Actions Max                     0.886709
+eval/Actions Min                    -0.770594
+eval/Num Paths                       1
+eval/Average Returns                 0
+time/data storing (s)                2.75101e-06
+time/evaluation sampling (s)         0.845123
+time/exploration sampling (s)        0.797508
+time/logging (s)                     0.00585645
+time/saving (s)                      0.0148729
+time/training (s)                   33.4556
+time/epoch (s)                      35.1189
+time/total (s)                     222.672
+Epoch                             -995
+------------------------------  ----------------
+2025-08-11 00:51:42.013373 KST | [08-11-iql-antmaze-umaze-v0_2025_08_11_00_47_37_0000--s-14825] Epoch -994 finished
+------------------------------  ----------------
+epoch                             -994
+replay_buffer/size              998572
+trainer/num train calls           7000
+trainer/QF1 Loss                     1.59811
+trainer/QF2 Loss                     1.73374
+trainer/Policy Loss                 73.7669
+trainer/Q1 Predictions Mean        -32.3321
+trainer/Q1 Predictions Std           8.02814
+trainer/Q1 Predictions Max          -2.04046
+trainer/Q1 Predictions Min         -43.9446
+trainer/Q2 Predictions Mean        -32.3074
+trainer/Q2 Predictions Std           7.98877
+trainer/Q2 Predictions Max          -1.09189
+trainer/Q2 Predictions Min         -43.7078
+trainer/Q Targets Mean             -32.2986
+trainer/Q Targets Std                8.64198
+trainer/Q Targets Max                1.52054
+trainer/Q Targets Min              -45.0525
+trainer/rewards Mean                -0.996094
+trainer/rewards Std                  0.0623778
+trainer/rewards Max                  0
+trainer/rewards Min                 -1
+trainer/terminals Mean               0.00390625
+trainer/terminals Std                0.0623778
+trainer/terminals Max                1
+trainer/terminals Min                0
+trainer/replay_buffer_len       998572
+trainer/policy/mean Mean            -0.0310939
+trainer/policy/mean Std              0.615261
+trainer/policy/mean Max              0.985953
+trainer/policy/mean Min             -0.992667
+trainer/policy/std Mean              0.232446
+trainer/policy/std Std               0.00818997
+trainer/policy/std Max               0.242687
+trainer/policy/std Min               0.216428
+trainer/Advantage Weights Mean       4.755
+trainer/Advantage Weights Std       18.9381
+trainer/Advantage Weights Max      100
+trainer/Advantage Weights Min        3.32912e-15
+trainer/Advantage Score Mean        -0.494657
+trainer/Advantage Score Std          0.648219
+trainer/Advantage Score Max          1.45575
+trainer/Advantage Score Min         -3.33361
+trainer/V1 Predictions Mean        -31.7698
+trainer/V1 Predictions Std           8.28791
+trainer/V1 Predictions Max          -0.157162
+trainer/V1 Predictions Min         -43.8737
+trainer/VF Loss                      0.101726
+expl/num steps total              7000
+expl/num paths total                 7
+expl/path length Mean             1000
+expl/path length Std                 0
+expl/path length Max              1000
+expl/path length Min              1000
+expl/Rewards Mean                    0
+expl/Rewards Std                     0
+expl/Rewards Max                     0
+expl/Rewards Min                     0
+expl/Returns Mean                    0
+expl/Returns Std                     0
+expl/Returns Max                     0
+expl/Returns Min                     0
+expl/Actions Mean                    0.0108619
+expl/Actions Std                     0.38541
+expl/Actions Max                     1.28624
+expl/Actions Min                    -1.19633
+expl/Num Paths                       1
+expl/Average Returns                 0
+eval/num steps total              7000
+eval/num paths total                 7
+eval/path length Mean             1000
+eval/path length Std                 0
+eval/path length Max              1000
+eval/path length Min              1000
+eval/Rewards Mean                    0
+eval/Rewards Std                     0
+eval/Rewards Max                     0
+eval/Rewards Min                     0
+eval/Returns Mean                    0
+eval/Returns Std                     0
+eval/Returns Max                     0
+eval/Returns Min                     0
+eval/Actions Mean                    0.00550121
+eval/Actions Std                     0.224343
+eval/Actions Max                     0.941451
+eval/Actions Min                    -0.906629
+eval/Num Paths                       1
+eval/Average Returns                 0
+time/data storing (s)                3.11498e-06
+time/evaluation sampling (s)         0.953104
+time/exploration sampling (s)        1.12442
+time/logging (s)                     0.00381549
+time/saving (s)                      0.0132985
+time/training (s)                   19.9281
+time/epoch (s)                      22.0228
+time/total (s)                     244.714
+Epoch                             -994
+------------------------------  ----------------
+2025-08-11 00:52:08.906220 KST | [08-11-iql-antmaze-umaze-v0_2025_08_11_00_47_37_0000--s-14825] Epoch -993 finished
+------------------------------  ----------------
+epoch                             -993
+replay_buffer/size              998572
+trainer/num train calls           8000
+trainer/QF1 Loss                     1.86116
+trainer/QF2 Loss                     1.87461
+trainer/Policy Loss                106.535
+trainer/Q1 Predictions Mean        -32.9291
+trainer/Q1 Predictions Std          10.8133
+trainer/Q1 Predictions Max          -1.69286
+trainer/Q1 Predictions Min         -47.263
+trainer/Q2 Predictions Mean        -32.862
+trainer/Q2 Predictions Std          10.7965
+trainer/Q2 Predictions Max          -0.0133447
+trainer/Q2 Predictions Min         -46.9803
+trainer/Q Targets Mean             -33.2637
+trainer/Q Targets Std               11.1368
+trainer/Q Targets Max                0
+trainer/Q Targets Min              -48.2975
+trainer/rewards Mean                -0.996094
+trainer/rewards Std                  0.0623778
+trainer/rewards Max                  0
+trainer/rewards Min                 -1
+trainer/terminals Mean               0.00390625
+trainer/terminals Std                0.0623778
+trainer/terminals Max                1
+trainer/terminals Min                0
+trainer/replay_buffer_len       998572
+trainer/policy/mean Mean             0.00122348
+trainer/policy/mean Std              0.632289
+trainer/policy/mean Max              0.994474
+trainer/policy/mean Min             -0.992325
+trainer/policy/std Mean              0.269039
+trainer/policy/std Std               0.0105765
+trainer/policy/std Max               0.282645
+trainer/policy/std Min               0.247206
+trainer/Advantage Weights Mean       6.58607
+trainer/Advantage Weights Std       21.5473
+trainer/Advantage Weights Max      100
+trainer/Advantage Weights Min        4.20812e-16
+trainer/Advantage Score Mean        -0.481119
+trainer/Advantage Score Std          0.703717
+trainer/Advantage Score Max          1.29012
+trainer/Advantage Score Min         -3.54043
+trainer/V1 Predictions Mean        -32.7277
+trainer/V1 Predictions Std          10.9966
+trainer/V1 Predictions Max          -0.276985
+trainer/V1 Predictions Min         -47.7729
+trainer/VF Loss                      0.10402
+expl/num steps total              8000
+expl/num paths total                 8
+expl/path length Mean             1000
+expl/path length Std                 0
+expl/path length Max              1000
+expl/path length Min              1000
+expl/Rewards Mean                    0
+expl/Rewards Std                     0
+expl/Rewards Max                     0
+expl/Rewards Min                     0
+expl/Returns Mean                    0
+expl/Returns Std                     0
+expl/Returns Max                     0
+expl/Returns Min                     0
+expl/Actions Mean                    0.0189362
+expl/Actions Std                     0.476789
+expl/Actions Max                     1.5747
+expl/Actions Min                    -1.47197
+expl/Num Paths                       1
+expl/Average Returns                 0
+eval/num steps total              8000
+eval/num paths total                 8
+eval/path length Mean             1000
+eval/path length Std                 0
+eval/path length Max              1000
+eval/path length Min              1000
+eval/Rewards Mean                    0
+eval/Rewards Std                     0
+eval/Rewards Max                     0
+eval/Rewards Min                     0
+eval/Returns Mean                    0
+eval/Returns Std                     0
+eval/Returns Max                     0
+eval/Returns Min                     0
+eval/Actions Mean                    0.00623486
+eval/Actions Std                     0.337417
+eval/Actions Max                     0.890552
+eval/Actions Min                    -0.927504
+eval/Num Paths                       1
+eval/Average Returns                 0
+time/data storing (s)                3.00098e-06
+time/evaluation sampling (s)         0.779214
+time/exploration sampling (s)        0.776948
+time/logging (s)                     0.00329169
+time/saving (s)                      0.0104055
+time/training (s)                   25.3064
+time/epoch (s)                      26.8762
+time/total (s)                     271.605
+Epoch                             -993
+------------------------------  ----------------
+2025-08-11 00:52:38.787822 KST | [08-11-iql-antmaze-umaze-v0_2025_08_11_00_47_37_0000--s-14825] Epoch -992 finished
+------------------------------  ----------------
+epoch                             -992
+replay_buffer/size              998572
+trainer/num train calls           9000
+trainer/QF1 Loss                     2.44994
+trainer/QF2 Loss                     2.56667
+trainer/Policy Loss                 90.1136
+trainer/Q1 Predictions Mean        -36.6835
+trainer/Q1 Predictions Std          11.1389
+trainer/Q1 Predictions Max          -2.57438
+trainer/Q1 Predictions Min         -52.6515
+trainer/Q2 Predictions Mean        -36.6897
+trainer/Q2 Predictions Std          11.1397
+trainer/Q2 Predictions Max          -0.920368
+trainer/Q2 Predictions Min         -52.6705
+trainer/Q Targets Mean             -36.6227
+trainer/Q Targets Std               11.6691
+trainer/Q Targets Max                0
+trainer/Q Targets Min              -52.6463
+trainer/rewards Mean                -0.984375
+trainer/rewards Std                  0.12402
+trainer/rewards Max                  0
+trainer/rewards Min                 -1
+trainer/terminals Mean               0.015625
+trainer/terminals Std                0.12402
+trainer/terminals Max                1
+trainer/terminals Min                0
+trainer/replay_buffer_len       998572
+trainer/policy/mean Mean            -0.0266462
+trainer/policy/mean Std              0.636881
+trainer/policy/mean Max              0.992369
+trainer/policy/mean Min             -0.993598
+trainer/policy/std Mean              0.305911
+trainer/policy/std Std               0.0135822
+trainer/policy/std Max               0.323682
+trainer/policy/std Min               0.277828
+trainer/Advantage Weights Mean      11.8055
+trainer/Advantage Weights Std       27.8004
+trainer/Advantage Weights Max      100
+trainer/Advantage Weights Min        1.13469e-13
+trainer/Advantage Score Mean        -0.35351
+trainer/Advantage Score Std          0.77054
+trainer/Advantage Score Max          2.2563
+trainer/Advantage Score Min         -2.98072
+trainer/V1 Predictions Mean        -36.2576
+trainer/V1 Predictions Std          11.2466
+trainer/V1 Predictions Max          -1.76288
+trainer/V1 Predictions Min         -52.247
+trainer/VF Loss                      0.134071
+expl/num steps total              9000
+expl/num paths total                 9
+expl/path length Mean             1000
+expl/path length Std                 0
+expl/path length Max              1000
+expl/path length Min              1000
+expl/Rewards Mean                    0
+expl/Rewards Std                     0
+expl/Rewards Max                     0
+expl/Rewards Min                     0
+expl/Returns Mean                    0
+expl/Returns Std                     0
+expl/Returns Max                     0
+expl/Returns Min                     0
+expl/Actions Mean                    0.0117018
+expl/Actions Std                     0.466002
+expl/Actions Max                     1.72228
+expl/Actions Min                    -1.58309
+expl/Num Paths                       1
+expl/Average Returns                 0
+eval/num steps total              9000
+eval/num paths total                 9
+eval/path length Mean             1000
+eval/path length Std                 0
+eval/path length Max              1000
+eval/path length Min              1000
+eval/Rewards Mean                    0
+eval/Rewards Std                     0
+eval/Rewards Max                     0
+eval/Rewards Min                     0
+eval/Returns Mean                    0
+eval/Returns Std                     0
+eval/Returns Max                     0
+eval/Returns Min                     0
+eval/Actions Mean                    0.0662318
+eval/Actions Std                     0.370764
+eval/Actions Max                     0.891392
+eval/Actions Min                    -0.826525
+eval/Num Paths                       1
+eval/Average Returns                 0
+time/data storing (s)                2.83198e-06
+time/evaluation sampling (s)         0.7658
+time/exploration sampling (s)        0.775223
+time/logging (s)                     0.00563752
+time/saving (s)                      0.0170427
+time/training (s)                   28.3064
+time/epoch (s)                      29.8701
+time/total (s)                     301.489
+Epoch                             -992
+------------------------------  ----------------
+2025-08-11 00:53:04.040573 KST | [08-11-iql-antmaze-umaze-v0_2025_08_11_00_47_37_0000--s-14825] Epoch -991 finished
+------------------------------  ----------------
+epoch                             -991
+replay_buffer/size              998572
+trainer/num train calls          10000
+trainer/QF1 Loss                     1.47361
+trainer/QF2 Loss                     1.33344
+trainer/Policy Loss                 38.6949
+trainer/Q1 Predictions Mean        -38.1351
+trainer/Q1 Predictions Std          13.6329
+trainer/Q1 Predictions Max          -1.17088
+trainer/Q1 Predictions Min         -57.2024
+trainer/Q2 Predictions Mean        -38.1733
+trainer/Q2 Predictions Std          13.6962
+trainer/Q2 Predictions Max           0.748616
+trainer/Q2 Predictions Min         -57.1207
+trainer/Q Targets Mean             -38.3179
+trainer/Q Targets Std               13.5535
+trainer/Q Targets Max                0.679744
+trainer/Q Targets Min              -57.2121
+trainer/rewards Mean                -1
+trainer/rewards Std                  0
+trainer/rewards Max                 -1
+trainer/rewards Min                 -1
+trainer/terminals Mean               0
+trainer/terminals Std                0
+trainer/terminals Max                0
+trainer/terminals Min                0
+trainer/replay_buffer_len       998572
+trainer/policy/mean Mean            -0.0496563
+trainer/policy/mean Std              0.648465
+trainer/policy/mean Max              0.993606
+trainer/policy/mean Min             -0.994146
+trainer/policy/std Mean              0.340965
+trainer/policy/std Std               0.0165072
+trainer/policy/std Max               0.363387
+trainer/policy/std Min               0.307241
+trainer/Advantage Weights Mean       6.00892
+trainer/Advantage Weights Std       20.9832
+trainer/Advantage Weights Max      100
+trainer/Advantage Weights Min        7.62234e-19
+trainer/Advantage Score Mean        -0.539951
+trainer/Advantage Score Std          0.809146
+trainer/Advantage Score Max          1.24153
+trainer/Advantage Score Min         -4.1718
+trainer/V1 Predictions Mean        -37.6552
+trainer/V1 Predictions Std          13.7327
+trainer/V1 Predictions Max           1.7319
+trainer/V1 Predictions Min         -56.909
+trainer/VF Loss                      0.120123
+expl/num steps total             10000
+expl/num paths total                10
+expl/path length Mean             1000
+expl/path length Std                 0
+expl/path length Max              1000
+expl/path length Min              1000
+expl/Rewards Mean                    0
+expl/Rewards Std                     0
+expl/Rewards Max                     0
+expl/Rewards Min                     0
+expl/Returns Mean                    0
+expl/Returns Std                     0
+expl/Returns Max                     0
+expl/Returns Min                     0
+expl/Actions Mean                    0.0307826
+expl/Actions Std                     0.500787
+expl/Actions Max                     2.08919
+expl/Actions Min                    -1.74843
+expl/Num Paths                       1
+expl/Average Returns                 0
+eval/num steps total             10000
+eval/num paths total                10
+eval/path length Mean             1000
+eval/path length Std                 0
+eval/path length Max              1000
+eval/path length Min              1000
+eval/Rewards Mean                    0
+eval/Rewards Std                     0
+eval/Rewards Max                     0
+eval/Rewards Min                     0
+eval/Returns Mean                    0
+eval/Returns Std                     0
+eval/Returns Max                     0
+eval/Returns Min                     0
+eval/Actions Mean                   -0.0197889
+eval/Actions Std                     0.368146
+eval/Actions Max                     0.929904
+eval/Actions Min                    -0.906884
+eval/Num Paths                       1
+eval/Average Returns                 0
+time/data storing (s)                3.25101e-06
+time/evaluation sampling (s)         1.00916
+time/exploration sampling (s)        0.96706
+time/logging (s)                     0.00448548
+time/saving (s)                      0.00787689
+time/training (s)                   23.2461
+time/epoch (s)                      25.2347
+time/total (s)                     326.74
+Epoch                             -991
+------------------------------  ----------------
+2025-08-11 00:53:35.718468 KST | [08-11-iql-antmaze-umaze-v0_2025_08_11_00_47_37_0000--s-14825] Epoch -990 finished
+------------------------------  ----------------
+epoch                             -990
+replay_buffer/size              998572
+trainer/num train calls          11000
+trainer/QF1 Loss                     2.68533
+trainer/QF2 Loss                     2.77698
+trainer/Policy Loss                 57.1314
+trainer/Q1 Predictions Mean        -38.7137
+trainer/Q1 Predictions Std          12.7429
+trainer/Q1 Predictions Max          -3.82877
+trainer/Q1 Predictions Min         -57.2894
+trainer/Q2 Predictions Mean        -38.7898
+trainer/Q2 Predictions Std          12.6036
+trainer/Q2 Predictions Max          -2.76238
+trainer/Q2 Predictions Min         -56.9918
+trainer/Q Targets Mean             -39.0103
+trainer/Q Targets Std               13.224
+trainer/Q Targets Max                0
+trainer/Q Targets Min              -57.8842
+trainer/rewards Mean                -0.996094
+trainer/rewards Std                  0.0623778
+trainer/rewards Max                  0
+trainer/rewards Min                 -1
+trainer/terminals Mean               0.00390625
+trainer/terminals Std                0.0623778
+trainer/terminals Max                1
+trainer/terminals Min                0
+trainer/replay_buffer_len       998572
+trainer/policy/mean Mean            -0.0384319
+trainer/policy/mean Std              0.647274
+trainer/policy/mean Max              0.994068
+trainer/policy/mean Min             -0.991087
+trainer/policy/std Mean              0.3737
+trainer/policy/std Std               0.0197317
+trainer/policy/std Max               0.401086
+trainer/policy/std Min               0.333595
+trainer/Advantage Weights Mean       9.67358
+trainer/Advantage Weights Std       27.177
+trainer/Advantage Weights Max      100
+trainer/Advantage Weights Min        3.21514e-26
+trainer/Advantage Score Mean        -0.66563
+trainer/Advantage Score Std          0.94058
+trainer/Advantage Score Max          1.3813
+trainer/Advantage Score Min         -5.86993
+trainer/V1 Predictions Mean        -38.5347
+trainer/V1 Predictions Std          13.1212
+trainer/V1 Predictions Max          -0.815267
+trainer/V1 Predictions Min         -57.399
+trainer/VF Loss                      0.174115
+expl/num steps total             11000
+expl/num paths total                11
+expl/path length Mean             1000
+expl/path length Std                 0
+expl/path length Max              1000
+expl/path length Min              1000
+expl/Rewards Mean                    0
+expl/Rewards Std                     0
+expl/Rewards Max                     0
+expl/Rewards Min                     0
+expl/Returns Mean                    0
+expl/Returns Std                     0
+expl/Returns Max                     0
+expl/Returns Min                     0
+expl/Actions Mean                    0.0179151
+expl/Actions Std                     0.53243
+expl/Actions Max                     1.7596
+expl/Actions Min                    -1.66883
+expl/Num Paths                       1
+expl/Average Returns                 0
+eval/num steps total             11000
+eval/num paths total                11
+eval/path length Mean             1000
+eval/path length Std                 0
+eval/path length Max              1000
+eval/path length Min              1000
+eval/Rewards Mean                    0
+eval/Rewards Std                     0
+eval/Rewards Max                     0
+eval/Rewards Min                     0
+eval/Returns Mean                    0
+eval/Returns Std                     0
+eval/Returns Max                     0
+eval/Returns Min                     0
+eval/Actions Mean                   -0.00662469
+eval/Actions Std                     0.320283
+eval/Actions Max                     0.99037
+eval/Actions Min                    -0.926546
+eval/Num Paths                       1
+eval/Average Returns                 0
+time/data storing (s)                3.038e-06
+time/evaluation sampling (s)         0.839043
+time/exploration sampling (s)        0.965685
+time/logging (s)                     0.0273398
+time/saving (s)                      0.00772308
+time/training (s)                   29.8508
+time/epoch (s)                      31.6906
+time/total (s)                     358.44
+Epoch                             -990
+------------------------------  ----------------
+2025-08-11 00:53:58.435155 KST | [08-11-iql-antmaze-umaze-v0_2025_08_11_00_47_37_0000--s-14825] Epoch -989 finished
+------------------------------  ----------------
+epoch                             -989
+replay_buffer/size              998572
+trainer/num train calls          12000
+trainer/QF1 Loss                     2.29553
+trainer/QF2 Loss                     2.24201
+trainer/Policy Loss                 52.7567
+trainer/Q1 Predictions Mean        -41.3793
+trainer/Q1 Predictions Std          14.427
+trainer/Q1 Predictions Max          -0.756182
+trainer/Q1 Predictions Min         -62.3709
+trainer/Q2 Predictions Mean        -41.4669
+trainer/Q2 Predictions Std          14.4555
+trainer/Q2 Predictions Max           1.26352
+trainer/Q2 Predictions Min         -62.5994
+trainer/Q Targets Mean             -41.9434
+trainer/Q Targets Std               14.7079
+trainer/Q Targets Max                0.167824
+trainer/Q Targets Min              -63.4399
+trainer/rewards Mean                -0.992188
+trainer/rewards Std                  0.0880424
+trainer/rewards Max                  0
+trainer/rewards Min                 -1
+trainer/terminals Mean               0.0078125
+trainer/terminals Std                0.0880424
+trainer/terminals Max                1
+trainer/terminals Min                0
+trainer/replay_buffer_len       998572
+trainer/policy/mean Mean            -0.0215296
+trainer/policy/mean Std              0.63791
+trainer/policy/mean Max              0.993399
+trainer/policy/mean Min             -0.991779
+trainer/policy/std Mean              0.402283
+trainer/policy/std Std               0.0237226
+trainer/policy/std Max               0.437894
+trainer/policy/std Min               0.3568
+trainer/Advantage Weights Mean       8.90601
+trainer/Advantage Weights Std       25.7234
+trainer/Advantage Weights Max      100
+trainer/Advantage Weights Min        8.73134e-16
+trainer/Advantage Score Mean        -0.52535
+trainer/Advantage Score Std          0.872157
+trainer/Advantage Score Max          1.96587
+trainer/Advantage Score Min         -3.46744
+trainer/V1 Predictions Mean        -41.3293
+trainer/V1 Predictions Std          14.6856
+trainer/V1 Predictions Max          -0.518826
+trainer/V1 Predictions Min         -63.0707
+trainer/VF Loss                      0.177629
+expl/num steps total             12000
+expl/num paths total                12
+expl/path length Mean             1000
+expl/path length Std                 0
+expl/path length Max              1000
+expl/path length Min              1000
+expl/Rewards Mean                    0
+expl/Rewards Std                     0
+expl/Rewards Max                     0
+expl/Rewards Min                     0
+expl/Returns Mean                    0
+expl/Returns Std                     0
+expl/Returns Max                     0
+expl/Returns Min                     0
+expl/Actions Mean                    0.0409087
+expl/Actions Std                     0.598072
+expl/Actions Max                     2.01953
+expl/Actions Min                    -2.20864
+expl/Num Paths                       1
+expl/Average Returns                 0
+eval/num steps total             12000
+eval/num paths total                12
+eval/path length Mean             1000
+eval/path length Std                 0
+eval/path length Max              1000
+eval/path length Min              1000
+eval/Rewards Mean                    0
+eval/Rewards Std                     0
+eval/Rewards Max                     0
+eval/Rewards Min                     0
+eval/Returns Mean                    0
+eval/Returns Std                     0
+eval/Returns Max                     0
+eval/Returns Min                     0
+eval/Actions Mean                   -0.0333927
+eval/Actions Std                     0.396038
+eval/Actions Max                     0.96816
+eval/Actions Min                    -0.957904
+eval/Num Paths                       1
+eval/Average Returns                 0
+time/data storing (s)                3.17401e-06
+time/evaluation sampling (s)         0.956554
+time/exploration sampling (s)        1.05353
+time/logging (s)                     0.00349322
+time/saving (s)                      0.00827669
+time/training (s)                   20.6677
+time/epoch (s)                      22.6896
+time/total (s)                     381.133
+Epoch                             -989
+------------------------------  ----------------
+2025-08-11 00:54:19.952272 KST | [08-11-iql-antmaze-umaze-v0_2025_08_11_00_47_37_0000--s-14825] Epoch -988 finished
+------------------------------  ----------------
+epoch                             -988
+replay_buffer/size              998572
+trainer/num train calls          13000
+trainer/QF1 Loss                     2.81034
+trainer/QF2 Loss                     2.94921
+trainer/Policy Loss                 37.2995
+trainer/Q1 Predictions Mean        -40.6142
+trainer/Q1 Predictions Std          16.4648
+trainer/Q1 Predictions Max          -2.8597
+trainer/Q1 Predictions Min         -64.4568
+trainer/Q2 Predictions Mean        -40.6435
+trainer/Q2 Predictions Std          16.484
+trainer/Q2 Predictions Max          -2.42428
+trainer/Q2 Predictions Min         -64.3375
+trainer/Q Targets Mean             -40.8269
+trainer/Q Targets Std               16.5729
+trainer/Q Targets Max                0
+trainer/Q Targets Min              -64.7145
+trainer/rewards Mean                -0.988281
+trainer/rewards Std                  0.107617
+trainer/rewards Max                  0
+trainer/rewards Min                 -1
+trainer/terminals Mean               0.0117188
+trainer/terminals Std                0.107617
+trainer/terminals Max                1
+trainer/terminals Min                0
+trainer/replay_buffer_len       998572
+trainer/policy/mean Mean            -0.0458436
+trainer/policy/mean Std              0.666442
+trainer/policy/mean Max              0.995012
+trainer/policy/mean Min             -0.997453
+trainer/policy/std Mean              0.425482
+trainer/policy/std Std               0.0283319
+trainer/policy/std Max               0.46762
+trainer/policy/std Min               0.372593
+trainer/Advantage Weights Mean       7.67982
+trainer/Advantage Weights Std       23.8782
+trainer/Advantage Weights Max      100
+trainer/Advantage Weights Min        2.68636e-20
+trainer/Advantage Score Mean        -0.606251
+trainer/Advantage Score Std          0.982518
+trainer/Advantage Score Max          2.09574
+trainer/Advantage Score Min         -4.50635
+trainer/V1 Predictions Mean        -40.2887
+trainer/V1 Predictions Std          16.5739
+trainer/V1 Predictions Max          -2.64
+trainer/V1 Predictions Min         -64.2941
+trainer/VF Loss                      0.189635
+expl/num steps total             13000
+expl/num paths total                13
+expl/path length Mean             1000
+expl/path length Std                 0
+expl/path length Max              1000
+expl/path length Min              1000
+expl/Rewards Mean                    0
+expl/Rewards Std                     0
+expl/Rewards Max                     0
+expl/Rewards Min                     0
+expl/Returns Mean                    0
+expl/Returns Std                     0
+expl/Returns Max                     0
+expl/Returns Min                     0
+expl/Actions Mean                    0.0196275
+expl/Actions Std                     0.618195
+expl/Actions Max                     2.41462
+expl/Actions Min                    -2.01333
+expl/Num Paths                       1
+expl/Average Returns                 0
+eval/num steps total             13000
+eval/num paths total                13
+eval/path length Mean             1000
+eval/path length Std                 0
+eval/path length Max              1000
+eval/path length Min              1000
+eval/Rewards Mean                    0
+eval/Rewards Std                     0
+eval/Rewards Max                     0
+eval/Rewards Min                     0
+eval/Returns Mean                    0
+eval/Returns Std                     0
+eval/Returns Max                     0
+eval/Returns Min                     0
+eval/Actions Mean                   -0.000603305
+eval/Actions Std                     0.44448
+eval/Actions Max                     0.971078
+eval/Actions Min                    -0.979945
+eval/Num Paths                       1
+eval/Average Returns                 0
+time/data storing (s)                3.03201e-06
+time/evaluation sampling (s)         1.1354
+time/exploration sampling (s)        0.950141
+time/logging (s)                     0.0153571
+time/saving (s)                      0.00589628
+time/training (s)                   19.4109
+time/epoch (s)                      21.5177
+time/total (s)                     402.661
+Epoch                             -988
+------------------------------  ----------------
+2025-08-11 00:54:48.776272 KST | [08-11-iql-antmaze-umaze-v0_2025_08_11_00_47_37_0000--s-14825] Epoch -987 finished
+------------------------------  ----------------
+epoch                             -987
+replay_buffer/size              998572
+trainer/num train calls          14000
+trainer/QF1 Loss                     3.49331
+trainer/QF2 Loss                     3.62092
+trainer/Policy Loss                 60.2847
+trainer/Q1 Predictions Mean        -40.8597
+trainer/Q1 Predictions Std          16.7747
+trainer/Q1 Predictions Max          -4.34723
+trainer/Q1 Predictions Min         -65.046
+trainer/Q2 Predictions Mean        -40.9121
+trainer/Q2 Predictions Std          16.7133
+trainer/Q2 Predictions Max          -4.95484
+trainer/Q2 Predictions Min         -64.9582
+trainer/Q Targets Mean             -41.1635
+trainer/Q Targets Std               16.8762
+trainer/Q Targets Max                0
+trainer/Q Targets Min              -65.5519
+trainer/rewards Mean                -0.988281
+trainer/rewards Std                  0.107617
+trainer/rewards Max                  0
+trainer/rewards Min                 -1
+trainer/terminals Mean               0.0117188
+trainer/terminals Std                0.107617
+trainer/terminals Max                1
+trainer/terminals Min                0
+trainer/replay_buffer_len       998572
+trainer/policy/mean Mean            -0.0219488
+trainer/policy/mean Std              0.669299
+trainer/policy/mean Max              0.993935
+trainer/policy/mean Min             -0.993412
+trainer/policy/std Mean              0.440742
+trainer/policy/std Std               0.0343394
+trainer/policy/std Max               0.493767
+trainer/policy/std Min               0.37915
+trainer/Advantage Weights Mean       7.57898
+trainer/Advantage Weights Std       24.6722
+trainer/Advantage Weights Max      100
+trainer/Advantage Weights Min        5.79919e-20
+trainer/Advantage Score Mean        -0.643154
+trainer/Advantage Score Std          0.903509
+trainer/Advantage Score Max          1.75566
+trainer/Advantage Score Min         -4.4294
+trainer/V1 Predictions Mean        -40.6275
+trainer/V1 Predictions Std          16.8981
+trainer/V1 Predictions Max          -3.91403
+trainer/V1 Predictions Min         -65.0446
+trainer/VF Loss                      0.179686
+expl/num steps total             14000
+expl/num paths total                14
+expl/path length Mean             1000
+expl/path length Std                 0
+expl/path length Max              1000
+expl/path length Min              1000
+expl/Rewards Mean                    0
+expl/Rewards Std                     0
+expl/Rewards Max                     0
+expl/Rewards Min                     0
+expl/Returns Mean                    0
+expl/Returns Std                     0
+expl/Returns Max                     0
+expl/Returns Min                     0
+expl/Actions Mean                    0.02806
+expl/Actions Std                     0.660505
+expl/Actions Max                     2.33948
+expl/Actions Min                    -2.15769
+expl/Num Paths                       1
+expl/Average Returns                 0
+eval/num steps total             14000
+eval/num paths total                14
+eval/path length Mean             1000
+eval/path length Std                 0
+eval/path length Max              1000
+eval/path length Min              1000
+eval/Rewards Mean                    0
+eval/Rewards Std                     0
+eval/Rewards Max                     0
+eval/Rewards Min                     0
+eval/Returns Mean                    0
+eval/Returns Std                     0
+eval/Returns Max                     0
+eval/Returns Min                     0
+eval/Actions Mean                    0.0464085
+eval/Actions Std                     0.361937
+eval/Actions Max                     0.993664
+eval/Actions Min                    -0.940272
+eval/Num Paths                       1
+eval/Average Returns                 0
+time/data storing (s)                2.98201e-06
+time/evaluation sampling (s)         1.62867
+time/exploration sampling (s)        0.939919
+time/logging (s)                     0.0101014
+time/saving (s)                      0.00590631
+time/training (s)                   26.2307
+time/epoch (s)                      28.8153
+time/total (s)                     431.479
+Epoch                             -987
+------------------------------  ----------------
+2025-08-11 00:55:19.714957 KST | [08-11-iql-antmaze-umaze-v0_2025_08_11_00_47_37_0000--s-14825] Epoch -986 finished
+------------------------------  ----------------
+epoch                             -986
+replay_buffer/size              998572
+trainer/num train calls          15000
+trainer/QF1 Loss                     2.1709
+trainer/QF2 Loss                     2.12182
+trainer/Policy Loss                 31.9875
+trainer/Q1 Predictions Mean        -42.1862
+trainer/Q1 Predictions Std          16.9735
+trainer/Q1 Predictions Max          -3.27096
+trainer/Q1 Predictions Min         -67.8747
+trainer/Q2 Predictions Mean        -42.2223
+trainer/Q2 Predictions Std          16.9438
+trainer/Q2 Predictions Max          -3.04822
+trainer/Q2 Predictions Min         -68.1213
+trainer/Q Targets Mean             -42.2283
+trainer/Q Targets Std               16.8704
+trainer/Q Targets Max               -3.67018
+trainer/Q Targets Min              -67.7829
+trainer/rewards Mean                -1
+trainer/rewards Std                  0
+trainer/rewards Max                 -1
+trainer/rewards Min                 -1
+trainer/terminals Mean               0
+trainer/terminals Std                0
+trainer/terminals Max                0
+trainer/terminals Min                0
+trainer/replay_buffer_len       998572
+trainer/policy/mean Mean            -0.029148
+trainer/policy/mean Std              0.649648
+trainer/policy/mean Max              0.995495
+trainer/policy/mean Min             -0.993557
+trainer/policy/std Mean              0.4509
+trainer/policy/std Std               0.0387992
+trainer/policy/std Max               0.510863
+trainer/policy/std Min               0.382044
+trainer/Advantage Weights Mean       4.83524
+trainer/Advantage Weights Std       19.6075
+trainer/Advantage Weights Max      100
+trainer/Advantage Weights Min        4.71741e-17
+trainer/Advantage Score Mean        -0.747561
+trainer/Advantage Score Std          0.80534
+trainer/Advantage Score Max          1.34237
+trainer/Advantage Score Min         -3.75927
+trainer/V1 Predictions Mean        -41.5372
+trainer/V1 Predictions Std          17.1573
+trainer/V1 Predictions Max          -2.14084
+trainer/V1 Predictions Min         -67.4816
+trainer/VF Loss                      0.148178
+expl/num steps total             15000
+expl/num paths total                15
+expl/path length Mean             1000
+expl/path length Std                 0
+expl/path length Max              1000
+expl/path length Min              1000
+expl/Rewards Mean                    0
+expl/Rewards Std                     0
+expl/Rewards Max                     0
+expl/Rewards Min                     0
+expl/Returns Mean                    0
+expl/Returns Std                     0
+expl/Returns Max                     0
+expl/Returns Min                     0
+expl/Actions Mean                    0.0202934
+expl/Actions Std                     0.63221
+expl/Actions Max                     2.56192
+expl/Actions Min                    -2.24912
+expl/Num Paths                       1
+expl/Average Returns                 0
+eval/num steps total             15000
+eval/num paths total                15
+eval/path length Mean             1000
+eval/path length Std                 0
+eval/path length Max              1000
+eval/path length Min              1000
+eval/Rewards Mean                    0
+eval/Rewards Std                     0
+eval/Rewards Max                     0
+eval/Rewards Min                     0
+eval/Returns Mean                    0
+eval/Returns Std                     0
+eval/Returns Max                     0
+eval/Returns Min                     0
+eval/Actions Mean                   -0.0305398
+eval/Actions Std                     0.432971
+eval/Actions Max                     0.981283
+eval/Actions Min                    -0.961648
+eval/Num Paths                       1
+eval/Average Returns                 0
+time/data storing (s)                2.75599e-06
+time/evaluation sampling (s)         1.02031
+time/exploration sampling (s)        0.977479
+time/logging (s)                     0.00543535
+time/saving (s)                      0.00788376
+time/training (s)                   28.9195
+time/epoch (s)                      30.9306
+time/total (s)                     462.413
+Epoch                             -986
+------------------------------  ----------------

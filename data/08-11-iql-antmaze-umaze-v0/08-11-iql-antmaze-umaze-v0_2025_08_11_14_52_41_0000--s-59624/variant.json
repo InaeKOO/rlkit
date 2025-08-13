@@ -1,0 +1,72 @@
+{
+  "add_env_demos": false,
+  "add_env_offpolicy_data": false,
+  "algo_kwargs": {
+    "batch_size": 256,
+    "min_num_steps_before_training": 1000,
+    "num_epochs": 1001,
+    "num_eval_steps_per_epoch": 1000,
+    "num_expl_steps_per_train_loop": 1000,
+    "num_trains_per_train_loop": 1000,
+    "start_epoch": -1000
+  },
+  "algorithm": "SAC",
+  "collection_mode": "batch",
+  "env_id": "antmaze-umaze-v0",
+  "exp_id": "0",
+  "exp_prefix": "08-11-iql-antmaze-umaze-v0",
+  "instance_type": "None",
+  "launcher_config": {
+    "num_exps_per_instance": 1,
+    "region": "us-west-2"
+  },
+  "layer_size": 256,
+  "load_demos": false,
+  "load_env_dataset_demos": true,
+  "max_path_length": 1000,
+  "normalize_env": false,
+  "path_loader_class": {
+    "$class": "rlkit.demos.source.hdf5_path_loader.HDF5PathLoader"
+  },
+  "path_loader_kwargs": {},
+  "policy_class": {
+    "$class": "rlkit.torch.sac.policies.gaussian_policy.GaussianPolicy"
+  },
+  "policy_kwargs": {
+    "hidden_sizes": [
+      256,
+      256
+    ],
+    "max_log_std": 0,
+    "min_log_std": -6,
+    "std_architecture": "values"
+  },
+  "qf_kwargs": {
+    "hidden_sizes": [
+      256,
+      256
+    ]
+  },
+  "replay_buffer_size": 2000000,
+  "seed": "59624",
+  "trainer_class": {
+    "$class": "rlkit.torch.sac.iql_trainer.IQLTrainer"
+  },
+  "trainer_kwargs": {
+    "beta": 0.1,
+    "clip_score": 100,
+    "discount": 0.99,
+    "policy_lr": 0.0003,
+    "policy_weight_decay": 0,
+    "q_weight_decay": 0,
+    "qf_lr": 0.0003,
+    "quantile": 0.9,
+    "reward_scale": 1,
+    "reward_transform_kwargs": {
+      "b": -1,
+      "m": 1
+    },
+    "terminal_transform_kwargs": null
+  },
+  "version": "normal"
+}
